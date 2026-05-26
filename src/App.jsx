@@ -94,8 +94,11 @@ function App() {
   const contagem = montarContagem(dataEvento, agora)
 
   const moverBotaoRemarcar = () => {
-    const deslocamentoX = Math.floor(Math.random() * 220) - 110
-    const deslocamentoY = Math.floor(Math.random() * 70) - 35
+    const larguraTela = window.innerWidth
+    const limiteX = larguraTela <= 420 ? 36 : larguraTela <= 640 ? 58 : 110
+    const limiteY = larguraTela <= 420 ? 18 : larguraTela <= 640 ? 24 : 35
+    const deslocamentoX = Math.floor(Math.random() * (limiteX * 2 + 1)) - limiteX
+    const deslocamentoY = Math.floor(Math.random() * (limiteY * 2 + 1)) - limiteY
 
     setFuga((atual) => ({
       x: deslocamentoX,
